@@ -3,9 +3,11 @@
 @theme {
   --color-background: #050505;
   --color-foreground: #ffffff;
-  --color-accent: #3b82f6; /* A subtle blue accent */
+  --color-accent: #3b82f6;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-mono: "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Courier New", monospace;
 
   --tracking-tighter: -0.05em;
   --tracking-tight: -0.025em;
@@ -38,11 +40,11 @@ body {
 
 @layer utilities {
   .glass {
-    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10;
+    @apply bg-white/[0.02] backdrop-blur-[20px] border border-white/[0.08];
   }
 
   .glass-dark {
-    @apply bg-black/40 backdrop-blur-2xl border border-white/5;
+    @apply bg-black/40 backdrop-blur-[20px] border border-white/[0.05];
   }
 
   .text-gradient {

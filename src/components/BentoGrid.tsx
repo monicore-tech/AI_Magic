@@ -4,14 +4,16 @@ import React from "react";
 import { SectionHeading } from "./ui/SectionHeading";
 import { BentoCard } from "./ui/BentoCard";
 import { BrainCircuit, Cpu, Sparkles, Zap, Layers, Globe } from "lucide-react";
+import { NeuralTransformer } from "./ui/NeuralTransformer";
 
 const features = [
   {
     title: "Neural Content Engine",
-    description: "Generate high-fidelity visual assets and copy at the speed of thought using our proprietary AI models.",
+    description: "Generate high-fidelity visual assets and copy at the speed of thought.",
     icon: <BrainCircuit className="w-8 h-8" />,
     className: "md:col-span-2",
     delay: 0.1,
+    component: <NeuralTransformer />,
   },
   {
     title: "Real-time Iteration",
@@ -29,7 +31,7 @@ const features = [
   },
   {
     title: "Autonomous Strategy",
-    description: "Data-driven creative direction that evolves with your audience behavior and market trends.",
+    description: "Data-driven creative direction that evolves with your audience.",
     icon: <Cpu className="w-8 h-8" />,
     className: "md:col-span-2",
     delay: 0.4,
@@ -52,15 +54,17 @@ const features = [
 
 export const BentoGrid = () => {
   return (
-    <section className="py-24 px-4 max-w-7xl mx-auto">
+    <section className="py-32 px-4 max-w-7xl mx-auto">
       <SectionHeading
-        title="Engineering the Next Era"
-        subtitle="The Bento Framework"
+        title="The Bento Framework"
+        subtitle="Systems Architecture"
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {features.map((feature, index) => (
-          <BentoCard key={index} {...feature} />
+          <BentoCard key={index} {...feature}>
+            {feature.component}
+          </BentoCard>
         ))}
       </div>
     </section>

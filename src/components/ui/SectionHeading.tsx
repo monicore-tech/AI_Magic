@@ -11,6 +11,34 @@ interface SectionHeadingProps {
 }
 
 export const SectionHeading = ({ title, subtitle, className }: SectionHeadingProps) => {
+  const words = title.split(" ");
+
+  const container = {
+    hidden: { opacity: 0 },
+    visible: (i = 1) => ({
+      opacity: 1,
+      transition: { staggerChildren: 0.12, delayChildren: 0.04 * i },
+    }),
+  };
+
+  const child = {
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: {
+        type: "spring" as const,
+        damping: 12,
+        stiffness: 100,
+      },
+    },
+    hidden: {
+      opacity: 0,
+      y: 20,
+      filter: "blur(12px)",
+    },
+  };
+
   return (
     <div className={cn("flex flex-col items-center text-center space-y-4 mb-16", className)}>
       {subtitle && (
@@ -25,13 +53,21 @@ export const SectionHeading = ({ title, subtitle, className }: SectionHeadingPro
         </motion.span>
       )}
       <motion.h2
-        initial={{ opacity: 0, y: 20, filter: "blur(12px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
-        viewport={{ once: true }}
-        className="text-4xl md:text-5xl font-bold tracking-tighter text-gradient"
+        className="text-4xl md:text-5xl font-bold tracking-tighter text-gradient flex flex-wrap justify-center gap-x-3"
+        variants={container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
       >
-        {title}
+        {words.map((word, index) => (
+          <motion.span
+            key={index}
+            variants={child}
+            className="inline-block"
+          >
+            {word}
+          </motion.span>
+        ))}
       </motion.h2>
     </div>
   );

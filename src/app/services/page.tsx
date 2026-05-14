@@ -19,7 +19,7 @@ export default function ServicesPage() {
   const x = useTransform(scrollYProgress, [0, 1], ["0%", "-60%"]);
 
   return (
-    <main className="bg-[#050505]">
+    <main className="bg-background">
       <MeshGradient />
 
       <section className="h-screen flex items-center px-8 md:px-24">

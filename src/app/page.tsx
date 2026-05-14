@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { MeshGradient } from "@/components/MeshGradient";
 import { Hero } from "@/components/Hero";

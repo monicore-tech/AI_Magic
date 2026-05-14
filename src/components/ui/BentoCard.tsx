@@ -50,12 +50,23 @@ export const BentoCard = ({ title, description, icon, className, delay = 0, chil
       onMouseLeave={handleMouseLeave}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
+      animate={{
+        scale: [1, 1.01, 1],
+      }}
       style={{
         rotateX,
         rotateY,
         transformStyle: "preserve-3d",
       }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      transition={{
+        duration: 0.5, delay, ease: "easeOut",
+        scale: {
+          duration: 4,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: delay * 2 // Offset breathing for rhythm
+        }
+      }}
       viewport={{ once: true }}
       className={cn(
         "group relative glass rounded-[2rem] p-8 flex flex-col justify-end overflow-hidden min-h-[350px] cursor-none",

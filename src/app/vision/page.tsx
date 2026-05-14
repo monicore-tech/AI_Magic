@@ -31,7 +31,7 @@ const timeline = [
 
 export default function VisionPage() {
   return (
-    <main className="min-h-screen bg-[#050505]">
+    <main className="min-h-screen bg-background">
       <MeshGradient />
 
       <section className="relative pt-32 pb-24 px-8 md:px-24">

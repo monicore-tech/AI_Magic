@@ -1,0 +1,17 @@
+
+> tmp-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 579ms
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3001
+- PID:          259746
+- Dir:          /app
+- Log:          .next/dev/logs/next-development.log
+
+Run kill 259746 to stop it.
+[?25h

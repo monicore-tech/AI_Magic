@@ -2,7 +2,7 @@
 
 import React, { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Float, OrbitControls, Icosahedron } from "@react-three/drei";
+import { Float, OrbitControls, MeshDistortMaterial, Sphere, MeshWobbleMaterial } from "@react-three/drei";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ShimmerButton } from "./ui/ShimmerButton";
 
@@ -10,26 +10,55 @@ const HeroScene = () => {
   return (
     <div className="absolute inset-0 -z-10">
       <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
-        <ambientLight intensity={0.5} />
-        <pointLight position={[10, 10, 10]} intensity={1.5} color="#3b82f6" />
-        <pointLight position={[-10, -10, -10]} intensity={1} color="purple" />
+        <ambientLight intensity={0.2} />
+        <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={2} color="#3b82f6" />
+        <pointLight position={[-10, -10, -10]} intensity={1} color="#6366f1" />
+
         <Suspense fallback={null}>
-          <Float speed={1.5} rotationIntensity={2} floatIntensity={1.5}>
-            <Icosahedron args={[1.8, 15]}>
+          <Float speed={2} rotationIntensity={1} floatIntensity={2}>
+            {/* Core glowing sphere */}
+            <Sphere args={[1, 64, 64]}>
+              <MeshDistortMaterial
+                color="#3b82f6"
+                attach="material"
+                distort={0.4}
+                speed={2}
+                roughness={0}
+                emissive="#1e40af"
+                emissiveIntensity={2}
+              />
+            </Sphere>
+
+            {/* Outer glass shell */}
+            <Sphere args={[1.6, 64, 64]}>
               <meshPhysicalMaterial
                 color="#ffffff"
-                metalness={0.1}
+                metalness={0.2}
                 roughness={0}
                 transmission={1}
-                thickness={2}
-                envMapIntensity={1}
+                thickness={1}
+                transparent
+                opacity={0.3}
+                ior={1.5}
                 clearcoat={1}
-                clearcoatRoughness={0}
+                clearcoatRoughness={0.1}
               />
-            </Icosahedron>
+            </Sphere>
+
+            {/* Orbiting ring */}
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[2.2, 0.01, 16, 100]} />
+              <MeshWobbleMaterial
+                color="#ffffff"
+                factor={0.5}
+                speed={1}
+                opacity={0.2}
+                transparent
+              />
+            </mesh>
           </Float>
         </Suspense>
-        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.5} />
+        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.8} />
       </Canvas>
     </div>
   );
